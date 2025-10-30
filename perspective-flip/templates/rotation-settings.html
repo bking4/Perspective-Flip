@@ -1,0 +1,19 @@
+<form autocomplete="off">
+  <p>Set rotation (in degrees) for each player in this scene:</p>
+  <table>
+    <tr><th>User</th><th>Rotation (degrees)</th></tr>
+    {{#each users}}
+      <tr>
+        <td>{{this.name}}</td>
+        <td>
+          <input type="number" name="{{this.id}}" value="{{lookup ../settings this.id}}" min="0" max="360" step="90" />
+        </td>
+      </tr>
+    {{/each}}
+  </table>
+  <p><em>Use 0 for no rotation, 90/180/270 as needed.</em></p>
+
+  <div class="form-group">
+    <button type="submit" class="dialog-button default">Save</button>
+  </div>
+</form>
